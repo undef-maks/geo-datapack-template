@@ -1,11 +1,23 @@
 {
+  "info": {
+    "name": "Recipe",
+    "description": "..."
+  },
   "json-structure": {
     "type": "recipe",
     "inputs": [
-      { "$self": "$form.crafting_input", "id": "$self.item_id", "count": "$self.item_count" }
+      {
+        "$self": "$form.crafting_input",
+        "id": "$self.item_id",
+        "count": "$self.item_count"
+      }
     ],
     "output": [
-      { "$self": "$form.crafting_output", "id": "$self.item_id", "count": "$self.item_count"}
+      {
+        "$self": "$form.crafting_output",
+        "id": "$self.item_id",
+        "count": "$self.item_count"
+      }
     ],
     "time_seconds": "$form.craft_time",
     "requires": {
@@ -20,7 +32,7 @@
   "ui-form": {
     "categories": [
       {
-        "title":"Display",
+        "title": "Display",
         "options": [
           {
             "title": "Id",
@@ -59,7 +71,7 @@
       },
       {
         "title": "Crafting Input",
-        "options":[
+        "options": [
           {
             "title": "Input",
             "type": "ObjectArray",
@@ -67,8 +79,16 @@
             "self": {
               "title": "Items input",
               "options": [
-                { "id": "item_id", "type": "String", "title": "Item" },
-                { "id": "item_count", "type": "Number", "title": "Count" }
+                {
+                  "id": "item_id",
+                  "type": "String",
+                  "title": "Item"
+                },
+                {
+                  "id": "item_count",
+                  "type": "Number",
+                  "title": "Count"
+                }
               ]
             }
           }
@@ -76,7 +96,7 @@
       },
       {
         "title": "Crafting Output",
-        "options":[
+        "options": [
           {
             "title": "Output",
             "type": "ObjectArray",
@@ -84,8 +104,16 @@
             "self": {
               "title": "Items input",
               "options": [
-                { "id": "item_id", "type": "String", "title": "Item" },
-                { "id": "item_count", "type": "Number", "title": "Count" }
+                {
+                  "id": "item_id",
+                  "type": "String",
+                  "title": "Item"
+                },
+                {
+                  "id": "item_count",
+                  "type": "Number",
+                  "title": "Count"
+                }
               ]
             }
           }

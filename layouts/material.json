@@ -1,4 +1,8 @@
 {
+  "info": {
+    "name": "Material",
+    "description": "..."
+  },
   "ui-form": {
     "categories": [
       {

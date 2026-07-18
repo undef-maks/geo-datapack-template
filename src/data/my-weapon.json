@@ -1,0 +1,47 @@
+{
+	"id": "my-weapon",
+	"_meta": {
+		"layout_id": "equipment"
+	},
+	"type": "equipment",
+	"display": {
+		"name": "Unknown",
+		"description": "Unknown",
+		"texture": "none"
+	},
+	"stats": {
+		"health": 100,
+		"defense": 0.1,
+		"critical_chance": 0.2,
+		"attack_rate": 1,
+		"damage_base": 0,
+		"damage_physical": 0,
+		"damage_cold": 0,
+		"damage_heat": 0,
+		"damage_acid": 0,
+		"damage_corrosive": 0,
+		"damage_gamma": 0,
+		"damage_ion": 0,
+		"damage_plasma": 0,
+		"resistance_base": 0,
+		"resistance_physical": 0,
+		"resistance_cold": 0,
+		"resistance_heat": 0,
+		"resistance_acid": 0,
+		"resistance_corrosive": 0,
+		"resistance_gamma": 0,
+		"resistance_ion": 0,
+		"resistance_plasma": 0
+	},
+	"meta": {
+		"rarity": "common",
+		"equipmentSlot": "",
+		"storeCategory": "",
+		"dungeon": "ground",
+		"storePrice": 100,
+		"storeSellValue": 25,
+		"storeShowWeight": 10,
+		"storeFeaturedDiscountPercentage": 0,
+		"storeFeaturedShowWeight": 10
+	}
+}
