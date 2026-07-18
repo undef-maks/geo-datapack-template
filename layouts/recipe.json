@@ -1,0 +1,96 @@
+{
+  "json-structure": {
+    "type": "recipe",
+    "inputs": [
+      { "$self": "$form.crafting_input", "id": "$self.item_id", "count": "$self.item_count" }
+    ],
+    "output": [
+      { "$self": "$form.crafting_output", "id": "$self.item_id", "count": "$self.item_count"}
+    ],
+    "time_seconds": "$form.craft_time",
+    "requires": {
+      "smelting": 0
+    },
+    "craft": {
+      "id": "$form.craft_display"
+    },
+    "craftCategory": "$form.category",
+    "id": "$form.id"
+  },
+  "ui-form": {
+    "categories": [
+      {
+        "title":"Display",
+        "options": [
+          {
+            "title": "Id",
+            "id": "id",
+            "type": "String",
+            "default": "original:default"
+          },
+          {
+            "title": "Category",
+            "id": "category",
+            "type": "Select",
+            "params": {
+              "data": {
+                "filePath": "/src/original/manifest.json",
+                "key": "recipes.categories",
+                "type": "key"
+              }
+            }
+          },
+          {
+            "title": "Display icon",
+            "id": "craft_display",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "title": "Crafting time",
+        "options": [
+          {
+            "title": "Time in sec",
+            "id": "craft_time",
+            "type": "integer"
+          }
+        ]
+      },
+      {
+        "title": "Crafting Input",
+        "options":[
+          {
+            "title": "Input",
+            "type": "ObjectArray",
+            "id": "crafting_input",
+            "self": {
+              "title": "Items input",
+              "options": [
+                { "id": "item_id", "type": "String", "title": "Item" },
+                { "id": "item_count", "type": "Number", "title": "Count" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Crafting Output",
+        "options":[
+          {
+            "title": "Output",
+            "type": "ObjectArray",
+            "id": "crafting_output",
+            "self": {
+              "title": "Items input",
+              "options": [
+                { "id": "item_id", "type": "String", "title": "Item" },
+                { "id": "item_count", "type": "Number", "title": "Count" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "info": {
+    "name": "Equipment Layout",
+    "description": "Layout for gears, components and other equipment items"
+  },
+  "ui-form": {
+    "categories": [
+      {
+        "title": "Display",
+        "options": [
+          {
+            "title": "Equipment Id",
+            "type": "String",
+            "default": "",
+            "id": "id"
+          },
+          {
+            "title": "Name",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayName"
+          },
+          {
+            "title": "Description",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayDesc"
+          },
+          {
+            "title": "Texture",
+            "type": "String",
+            "default": "none",
+            "id": "displayTexture"
+          }
+        ]
+      },
+      {
+        "title": "Core Stats",
+        "options": [
+          { "title": "Health (HP)", "type": "Integer", "default": 100, "id": "statHealth" },
+          { "title": "Defense (Multiplier)", "type": "Float", "default": 0.1, "id": "statDefense" },
+          { "title": "Critical Chance (0-1)", "type": "Float", "default": 0.2, "id": "statCritChance" },
+          { "title": "Attack Rate (sec)", "type": "Float", "default": 1.0, "id": "statAttackRate" }
+        ]
+      },
+      {
+        "title": "Damage Types",
+        "options": [
+          { "title": "Base Damage", "type": "Float", "default": 0.0, "id": "dmgBase" },
+          { "title": "Physical Damage", "type": "Float", "default": 0.0, "id": "dmgPhys" },
+          { "title": "Cold Damage", "type": "Float", "default": 0.0, "id": "dmgCold" },
+          { "title": "Heat Damage", "type": "Float", "default": 0.0, "id": "dmgHeat" },
+          { "title": "Acid Damage", "type": "Float", "default": 0.0, "id": "dmgAcid" },
+          { "title": "Corrosive Damage", "type": "Float", "default": 0.0, "id": "dmgCorrosive" },
+          { "title": "Gamma Damage", "type": "Float", "default": 0.0, "id": "dmgGamma" },
+          { "title": "Ion Damage", "type": "Float", "default": 0.0, "id": "dmgIon" },
+          { "title": "Plasma Damage", "type": "Float", "default": 0.0, "id": "dmgPlasma" }
+        ]
+      },
+      {
+        "title": "Resistances",
+        "options": [
+          { "title": "Base Resistance", "type": "Float", "default": 0.0, "id": "resBase" },
+          { "title": "Physical Resistance", "type": "Float", "default": 0.0, "id": "resPhys" },
+          { "title": "Cold Resistance", "type": "Float", "default": 0.0, "id": "resCold" },
+          { "title": "Heat Resistance", "type": "Float", "default": 0.0, "id": "resHeat" },
+          { "title": "Acid Resistance", "type": "Float", "default": 0.0, "id": "resAcid" },
+          { "title": "Corrosive Resistance", "type": "Float", "default": 0.0, "id": "resCorrosive" },
+          { "title": "Gamma Resistance", "type": "Float", "default": 0.0, "id": "resGamma" },
+          { "title": "Ion Resistance", "type": "Float", "default": 0.0, "id": "resIon" },
+          { "title": "Plasma Resistance", "type": "Float", "default": 0.0, "id": "resPlasma" }
+        ]
+      },
+      {
+        "title": "Slots Configuration",
+        "options": [
+          {
+            "title": "Equipment Slots",
+            "type": "SelectArray",
+            "id": "metaSlotsInput",
+            "params": {
+              "data": {
+                "filePath": "/src/original/manifest.json",
+                "key": "core_systems.categories",
+                "type": "key"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Metadata & Store",
+        "options": [
+          {
+            "title": "Rarity",
+            "type": "String",
+            "default": "common",
+            "id": "metaRarity"
+          },
+          {
+            "title": "Store Category",
+            "id": "metaStoreCat",
+            "type": "Select",
+            "params": {
+              "data": {
+                "filePath": "/src/original/manifest.json",
+                "key": "core_systems.categories",
+                "type": "key"
+              }
+            }
+          },
+          {
+            "title": "Dungeon Type",
+            "type": "String",
+            "default": "ground",
+            "id": "metaDungeon"
+          },
+          {
+            "title": "Store Price",
+            "type": "Integer",
+            "default": 100,
+            "id": "metaPrice"
+          },
+          {
+            "title": "Store Sell Value",
+            "type": "Integer",
+            "default": 25,
+            "id": "metaSellValue"
+          },
+          {
+            "title": "Store Show Weight",
+            "type": "Integer",
+            "default": 10,
+            "id": "metaShowWeight"
+          },
+          {
+            "title": "Featured Discount %",
+            "type": "Integer",
+            "default": 0,
+            "id": "metaDiscount"
+          },
+          {
+            "title": "Featured Show Weight",
+            "type": "Integer",
+            "default": 10,
+            "id": "metaFeaturedWeight"
+          }
+        ]
+      }
+    ]
+  },
+  "json-structure": {
+    "id": "$form.id",
+    "type": "equipment",
+    "display": {
+      "name": "$form.displayName",
+      "description": "$form.displayDesc",
+      "texture": "$form.displayTexture"
+    },
+    "stats": {
+      "health": "$form.statHealth",
+      "defense": "$form.statDefense",
+      "critical_chance": "$form.statCritChance",
+      "attack_rate": "$form.statAttackRate",
+      "damage_base": "$form.dmgBase",
+      "damage_physical": "$form.dmgPhys",
+      "damage_cold": "$form.dmgCold",
+      "damage_heat": "$form.dmgHeat",
+      "damage_acid": "$form.dmgAcid",
+      "damage_corrosive": "$form.dmgCorrosive",
+      "damage_gamma": "$form.dmgGamma",
+      "damage_ion": "$form.dmgIon",
+      "damage_plasma": "$form.dmgPlasma",
+      "resistance_base": "$form.resBase",
+      "resistance_physical": "$form.resPhys",
+      "resistance_cold": "$form.resCold",
+      "resistance_heat": "$form.resHeat",
+      "resistance_acid": "$form.resAcid",
+      "resistance_corrosive": "$form.resCorrosive",
+      "resistance_gamma": "$form.resGamma",
+      "resistance_ion": "$form.resIon",
+      "resistance_plasma": "$form.resPlasma"
+    },
+    "meta": {
+      "rarity": "$form.metaRarity",
+      "equipmentSlot": "$form.metaSlotsInput",
+      "storeCategory": "$form.metaStoreCat",
+      "dungeon": "$form.metaDungeon",
+      "storePrice": "$form.metaPrice",
+      "storeSellValue": "$form.metaSellValue",
+      "storeShowWeight": "$form.metaShowWeight",
+      "storeFeaturedDiscountPercentage": "$form.metaDiscount",
+      "storeFeaturedShowWeight": "$form.metaFeaturedWeight"
+    }
+  }
+}

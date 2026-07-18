@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Dungeon",
+    "description": "Empty..."
+  },
+  "ui-form": {
+    "categories": [
+      {
+        "title": "Display",
+        "options": [
+          {
+            "title": "Dungeon Id",
+            "type": "String",
+            "default": "",
+            "id": "id"
+          },
+          {
+            "title": "Name",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayName"
+          },
+          {
+            "title": "Description",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayDesc"
+          }
+        ]
+      },
+      {
+        "title": "Rooms",
+        "options": [
+          {
+            "title": "Room",
+            "type": "ObjectArray",
+            "id": "rooms",
+            "self": {
+              "options": [
+                { "id": "roomId", "title": "Room ID", "type": "String" }
+              ]
+            } 
+          }
+        ]
+      },
+      {
+        "title": "Meta",
+        "options": [
+          {
+            "title": "Energy Cost",
+            "type": "Integer",
+            "default": 0,
+            "id": "energyCost"
+          },
+          {
+            "title": "Repeatable",
+            "type": "boolean",
+            "default": false,
+            "id": "repeatable"
+          },
+          {
+            "title": "Raid",
+            "type": "boolean",
+            "default": false,
+            "id": "raid"
+          }
+        ]
+      }
+    ]
+  },
+  "json-structure": {
+    "id": "$form.id",
+    "type": "dungeon",
+    "display": {
+      "name": "$form.displayName",
+      "description": "$form.displayDesc"
+    },
+    "meta": {
+      "energyCost": "$form.energyCost",
+      "repeatable": "$form.repeatable",
+      "raid": "$form.raid"
+    },
+    "rooms": [
+      { "$self": "$form.rooms", "id": "$self.roomId" }
+    ]
+  }
+}

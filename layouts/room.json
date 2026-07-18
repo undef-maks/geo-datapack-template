@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Room layout",
+    "description": "Empty..."
+  },
+  "ui-form": {
+    "categories": [
+      {
+        "title": "Display",
+        "options": [
+          {
+            "title": "Room Id",
+            "type": "String",
+            "default": "",
+            "id": "id"
+          },
+          {
+            "title": "Name",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayName"
+          },
+          {
+            "title": "Description",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayDesc"
+          }
+        ]
+      },
+      {
+        "title": "Hostiles",
+        "options": [
+          {
+            "id": "hostiles",
+            "type": "stringarray",
+            "title": "Add hostile"
+          }
+        ]
+      },
+      {
+        "title": "Rewards",
+        "options": [
+          {
+            "id": "gainXp",
+            "title": "Gain XP",
+            "default": 0,
+            "type": "Integer"
+          },
+          {
+            "id": "gainCredits",
+            "title": "Gain Credits",
+            "default": 0,
+            "type": "integer"
+          }
+        ]
+      },
+      {
+        "title": "Loot Table",
+        "options": [
+          {
+            "id": "lootTable",
+            "title": "Loot Table",
+            "type": "ObjectArray",
+            "self": {
+              "title": "Items",
+              "options": [
+                { "id": "itemId", "type": "String", "title": "Item ID" },
+                { "id": "itemCount", "type": "Integer", "title": "Count" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "json-structure": {
+    "id": "$form.id",
+    "type": "room",
+    "display": {
+      "name": "$form.displayName",
+      "description": "$form.displayDesc"
+    },
+    "hostiles": "$form.hostiles",
+    "rewards": {
+      "xp": "$form.gainXp",
+      "credits": "$form.gainCredits"
+    },
+    "loot": [
+      {
+        "$self": "$form.lootTable",
+        "id": "$self.itemId",
+        "count": "$self.itemCount"
+      }
+    ],
+    "meta": {
+      "isBossRoom": true
+    }
+  }
+}

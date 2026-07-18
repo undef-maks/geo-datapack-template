@@ -1,0 +1,81 @@
+{
+  "ui-form": {
+    "categories": [
+      {
+        "title": "Display",
+        "options": [
+          {
+            "title": "Name",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayName"
+          },
+          {
+            "title": "Description",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayDesc"
+          },
+          {
+            "title": "Texture Path",
+            "type": "String",
+            "default": "",
+            "id": "texturePath"
+          },
+          {
+            "title": "Material Id",
+            "type": "String",
+            "default": "",
+            "id": "id"
+          }
+        ]
+      },
+      {
+        "title": "Store Meta",
+        "options": [
+          {
+            "title": "Category",
+            "type": "String",
+            "default": "original:alloys",
+            "id": "storeCategory"
+          },
+          {
+            "title": "Price",
+            "type": "Number",
+            "default": 0,
+            "id": "storePrice"
+          },
+          {
+            "title": "Sell Value",
+            "type": "Number",
+            "default": 0,
+            "id": "storeSellValue"
+          },
+          {
+            "title": "Show Weight",
+            "type": "Number",
+            "default": 10,
+            "id": "storeShowWeight"
+          }
+        ]
+      }
+    ]
+  },
+  "json-structure": {
+    "id": "$form.id",
+    "type": "material",
+    "display": {
+      "name": "$form.displayName",
+      "description": "$form.displayDesc",
+      "texture": "$form.texturePath"
+    },
+    "meta": {
+      "storeCategory": "$form.storeCategory",
+      "storePrice": "$form.storePrice",
+      "storeSellValue": "$form.storeSellValue",
+      "storeShowWeight": "$form.storeShowWeight",
+      "storeFeaturedDiscountPercentage": 0,
+      "storeFeaturedShowWeight": 10
+    }
+  }
+}

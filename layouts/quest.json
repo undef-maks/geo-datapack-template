@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Quest Layout",
+    "description": "Empty..."
+  },
+  "ui-form": {
+    "categories": [
+      {
+        "title": "Display",
+        "options": [
+          {
+            "title": "Quest Id",
+            "type": "String",
+            "default": "",
+            "id": "id"
+          },
+          {
+            "title": "Name",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayName"
+          },
+          {
+            "title": "Description",
+            "type": "String",
+            "default": "Unknown",
+            "id": "displayDesc"
+          }
+        ]
+      },
+      {
+        "title": "Objectives",
+        "options": [
+          {
+            "title": "Objective",
+            "id": "objectives",
+            "type": "ObjectArray",
+            "self": {
+              "title": "Objective",
+              "options": [
+                {
+                  "title": "Objective Type",
+                  "id": "objectiveType",
+                  "default": "LOGIN",
+                  "type": "String"
+                },
+                {
+                  "title": "Required Amount",
+                  "id": "requiredAmount",
+                  "type": "integer",
+                  "default": 0
+                },
+                {
+                  "title": "Current Amount",
+                  "id": "currentAmount",
+                  "type": "integer",
+                  "default": 0
+                },
+                {
+                  "title": "Description",
+                  "id": "objectiveDescription",
+                  "type": "String",
+                  "default": ""
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Rewards",
+        "options": [
+          {
+            "id": "rewardXp",
+            "type": "integer",
+            "default": 0,
+            "title": "XP"
+          },
+          {
+            "id": "rewardCredits",
+            "type": "integer",
+            "default": 0,
+            "title": "Credits"
+          },
+          {
+            "id": "rewardItems",
+            "type": "ObjectArray",
+            "title": "Reward Items",
+            "self": {
+              "title": "Item",
+              "options": [
+                { "id": "itemId", "type": "String" },
+                { "id": "itemCount", "type": "Integer" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "json-structure": {
+    "type": "quest",
+    "id": "$form.id",
+    "display": {
+      "name": "$form.displayName",
+      "description": "$form.displayDesc"
+    },
+    "category": "STORY",
+    "minLevel": 1,
+    "objectives": [
+      {
+        "$self": "$form.objectives",
+        "type": "$self.objectiveType",
+        "requiredAmount": "$self.requiredAmount",
+        "currentAmount": "$self.currentAmount",
+        "description": "$self.objectiveDescription"
+      }
+    ],
+    "rewards": {
+      "xp": "$form.rewardXp",
+      "credits": "$form.rewardCredits",
+      "items": [
+        {
+          "$self": "$form.rewardItems",
+          "id": "$self.itemId",
+          "count": "$self.itemCount"
+        }
+      ]
+    },
+    "meta": {
+      "autoAccept": true,
+      "autoComplete": false,
+      "priority": 100
+    }
+  }
+}

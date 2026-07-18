@@ -1,0 +1,14 @@
+{
+  "layouts": [
+    { "id": "materials", "source": "layouts/material.json" },
+    { "id": "recipes", "source": "layouts/recipe.json" },
+    { "id": "rooms", "source": "layouts/room.json" },
+    { "id": "dungeons", "source": "layouts/dungeon.json" },
+    { "id": "hostiles", "source": "layouts/hostile.json" },
+    { "id": "quests", "source": "layouts/quest.json" },
+    { "id": "equipment", "source": "layouts/equipment.json" }
+  ],
+  "migrations": [
+
+  ]
+}
